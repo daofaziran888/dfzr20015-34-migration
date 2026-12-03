@@ -134,6 +134,45 @@ details {
 summary {
   cursor: pointer;
 }
+#migration {
+  color: var(--muted);
+  font-weight: 600;
+  margin: 8px 0;
+}
+.row-tools {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 8px;
+}
+.row-tools .pick {
+  width: auto;
+}
+.badge {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.badge.verified {
+  background: #e3f1e7;
+  color: #1c6b37;
+}
+.badge.unknown {
+  background: #fbeed9;
+  color: #8a5312;
+}
+.verify {
+  display: inline-flex;
+  margin: 0;
+  align-items: center;
+}
+.verify select {
+  width: auto;
+  padding: 6px 10px;
+  min-height: 38px;
+}
 @media (max-width: 520px) {
   header a {
     float: none;

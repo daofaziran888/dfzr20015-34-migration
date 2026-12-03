@@ -4,6 +4,7 @@
 </head><body><main><header><a href="/plot">业务模块</a><h1>田间巡检记录助手</h1><p>用手机记录点位与观察。首次打开后，可在离线状态下继续填写和保存。</p></header>
 <output id="status" aria-live="polite"></output><section>
   <h2>现场观察</h2>
+  <output id="migration" aria-live="polite"></output>
   <form id="form">
     <label
       >点位名称<input
@@ -25,8 +26,10 @@
 <section>
   <div class="controls">
     <h2>本机日志</h2>
-    <button id="export" class="secondary">导出日志</button>
+    <button id="export" class="secondary">导出原始日志（旧格式）</button>
+    <button id="handoff" class="secondary">导出选中范围的来源交接</button>
   </div>
+  <p><small>勾选记录后导出交接文件；不勾选则按全部范围出具。未知来源会单独列为待复核。</small></p>
   <div id="items"></div>
 </section>
 </main><script type="module" src="./main.js"></script></body></html>

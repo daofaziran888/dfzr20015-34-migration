@@ -74,3 +74,25 @@ npm run build
 ## 工作台使用
 
 移动入口 /desk/index.html。使用 HTTPS 或 localhost 首次在线打开。草稿存于 localStorage，确认的日志存于 IndexedDB。支持定位、离线重开及 JSON 导出，数据按设备及站点保留。
+
+### 现场观察 field-notebook v1 → v2
+
+移动端 IndexedDB 库名保持 `field-notebook-v1`，版本由 1 升到 2；数据层在
+`frontend/public/desk/notebook-db.js`，页面逻辑在 `main.js`。
+
+- 仓库：`observations`（仓库名不变，旧版无版本号打开仍可读写）、v2 新增
+  `source_ledger`（来源台账）与 `migration_meta`（升级批次状态）。
+- 旧观察只追加 v2 溯源字段，原 `id`、点位 `site`、时间 `created`、坐标 `point`
+  原样保留；来源缺失的旧记录统一标成「旧版」、状态 `unknown` 待复核。
+- 升级按小批次多事务提交（台账先于观察写入），中断后重开扫描剩余旧形状记录
+  幂等续迁；已提交批次不消失、不重复。`migration_meta` 记录迁移批次，
+  「本机日志」区域显示哪一批、多少条已可用。
+- 同一 id 的两次写入（旧版保存 + 新版升级读取）按 id 合并，原 id/时间/坐标
+  冻结，仅更新补采文字并累计冲突次数；「补采这条」从原记录接续填写。
+- 来源核认落在 `source_ledger`，已核认记录不会回到未知，迁移重开同样保持。
+- 导出两种：
+  - 「导出原始日志（旧格式）」只含旧版五字段 `id/site/note/created/point`，
+    新旧记录都参与，旧接收者可直接读；
+  - 「导出选中范围的来源交接」出具来源核认交接文件，未知来源单独列入
+    `reviewPending` 待复核。
+- 迁移相关测试：`frontend/src/__tests__/field-notebook-migration.test.js`。
